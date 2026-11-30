@@ -1,0 +1,16 @@
+{
+  "$schema": "./mod.schema.json",
+  "version": "1.0.0",
+  "title": "Pane snap",
+  "place": "none",
+  "settings": {
+    "language": "auto"
+  },
+  "palette": [
+    {
+      "title": "Equalize panes",
+      "command": "pane-snap.equalize",
+      "words": "panes split equal even resize divider snap"
+    }
+  ]
+}

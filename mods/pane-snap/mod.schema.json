@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pane-snap mod.json",
+  "description": "What Herdr reads from pane-snap's mod.json, and the settings it takes.",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string", "description": "This file's schema, for editors." },
+    "version": { "type": "string", "description": "The mod's version." },
+    "title": { "type": "string", "description": "The mod's name, as Herdr shows it." },
+    "place": {
+      "enum": ["left", "right", "top", "bottom", "none"],
+      "description": "Where Herdr first docks the mod. \"none\": only where a layout puts it (pane-snap lives in two floating blocks)."
+    },
+    "palette": { "type": "array", "description": "Command palette entries." },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "title": "Language",
+          "description": "Language of the mod's messages. \"auto\" follows the system locale (Turkish when LANG starts with tr, otherwise English).",
+          "enum": ["auto", "en", "tr"],
+          "x-labels": { "auto": "Automatic", "en": "English", "tr": "Turkish" },
+          "default": "auto"
+        },
+        "enabled": {
+          "title": "Snap while dragging",
+          "description": "Show the snap line while a divider is dragged and move it exactly onto the point on release. Off: dividers stay where they are dropped. Equalize panes works either way.",
+          "type": "boolean",
+          "default": true
+        },
+        "points": {
+          "title": "Snap points",
+          "description": "Shares of a row or column a divider snaps to, as fractions (2/3) or decimals (0.6), comma separated.",
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["1/4", "1/3", "1/2", "2/3", "3/4"]
+        },
+        "threshold": {
+          "title": "Snap distance",
+          "description": "How close a divider must come to a snap point to snap, as a share of its row or column (0.025 = 2.5%).",
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 0.2,
+          "x-step": 0.005,
+          "default": 0.025
+        }
+      }
+    }
+  }
+}
